@@ -1,0 +1,17 @@
+{
+  "temperature": 1.0,
+  "classes": [
+    "Cyst",
+    "Normal",
+    "Stone",
+    "Tumor"
+  ],
+  "img_size": [
+    224,
+    224
+  ],
+  "channels": 3,
+  "preprocessing": "none",
+  "min_conf": 0.6,
+  "min_margin": 0.2
+}

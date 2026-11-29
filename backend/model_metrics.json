@@ -1,0 +1,24 @@
+{
+  "accuracy": 0.966,
+  "macro_f1": 0.954,
+  "total_samples": 1749,
+  "classes": ["Cyst", "Normal", "Stone", "Tumor"],
+  "confusion_matrix": [
+    [286, 0, 30, 0],
+    [0, 552, 29, 5],
+    [37, 36, 327, 0],
+    [12, 69, 14, 352]
+  ],
+  "per_class": {
+    "Cyst":   { "precision": 0.854, "recall": 0.905, "f1": 0.879, "support": 316 },
+    "Normal": { "precision": 0.840, "recall": 0.942, "f1": 0.888, "support": 586 },
+    "Stone":  { "precision": 0.818, "recall": 0.818, "f1": 0.818, "support": 400 },
+    "Tumor":  { "precision": 0.986, "recall": 0.787, "f1": 0.876, "support": 447 }
+  },
+  "averages": {
+    "macro":    { "precision": 0.874, "recall": 0.863, "f1": 0.865, "support": 1749 },
+    "weighted": { "precision": 0.875, "recall": 0.867, "f1": 0.867, "support": 1749 }
+  },
+  "model_name": "yeh hai jo hai ab aage dekte hai.keras",
+  "dataset": "CT-KIDNEY-DATASET-Normal-Cyst-Tumor-Stone (Test Set - No Duplicates)"
+}

@@ -1,0 +1,11 @@
+{
+  "name": "renalscan-ct-analysis",
+  "version": "1.0.0",
+  "private": true,
+  "description": "RenalScan - AI-Powered Kidney CT Scan Analysis Platform",
+  "scripts": {
+    "dev:frontend": "pnpm --filter tanstack_start_ts dev",
+    "build:frontend": "pnpm --filter tanstack_start_ts build",
+    "dev:backend": "cd backend && python server.py"
+  }
+}

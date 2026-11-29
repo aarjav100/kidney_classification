@@ -1,0 +1,172 @@
+[
+  {
+    "layout": "desktop",
+    "trigger": "Explain the prediction.",
+    "result": "Matching upload-first message",
+    "status": "passed"
+  },
+  {
+    "layout": "desktop",
+    "trigger": "Compare predictions from different models.",
+    "result": "Matching upload-first message",
+    "status": "passed"
+  },
+  {
+    "layout": "desktop",
+    "trigger": "What is the difference between cyst and tumor?",
+    "result": "Matching upload-first message",
+    "status": "passed"
+  },
+  {
+    "layout": "desktop",
+    "trigger": "Explain the confidence scores.",
+    "result": "Matching upload-first message",
+    "status": "passed"
+  },
+  {
+    "layout": "desktop",
+    "trigger": "Upload browse",
+    "result": "Single image chooser opens",
+    "status": "passed"
+  },
+  {
+    "layout": "desktop",
+    "trigger": "Wheel to bottom",
+    "scroll": {
+      "top": 0,
+      "height": 1768,
+      "client": 1768
+    },
+    "status": "passed",
+    "result": "All homepage content visible, including medical disclaimer"
+  },
+  {
+    "layout": "desktop",
+    "trigger": "New Analysis",
+    "result": "/",
+    "status": "passed",
+    "note": ""
+  },
+  {
+    "layout": "desktop",
+    "trigger": "Previous Analyses",
+    "result": "/history",
+    "status": "passed",
+    "note": "Destination retained on preview; only / was imported"
+  },
+  {
+    "layout": "desktop",
+    "trigger": "Model Performance",
+    "result": "/performance",
+    "status": "passed",
+    "note": "Destination retained on preview; only / was imported"
+  },
+  {
+    "layout": "desktop",
+    "trigger": "About Project",
+    "result": "/about",
+    "status": "passed",
+    "note": "Destination retained on preview; only / was imported"
+  },
+  {
+    "layout": "desktop",
+    "trigger": "Settings",
+    "result": "/settings",
+    "status": "passed",
+    "note": "Destination retained on preview; only / was imported"
+  },
+  {
+    "layout": "desktop",
+    "trigger": "Badge dismissal",
+    "status": "passed",
+    "result": "Badge removed"
+  },
+  {
+    "layout": "phone",
+    "trigger": "Explain the prediction.",
+    "result": "Matching upload-first message",
+    "status": "passed"
+  },
+  {
+    "layout": "phone",
+    "trigger": "Compare predictions from different models.",
+    "result": "Matching upload-first message",
+    "status": "passed"
+  },
+  {
+    "layout": "phone",
+    "trigger": "What is the difference between cyst and tumor?",
+    "result": "Matching upload-first message",
+    "status": "passed"
+  },
+  {
+    "layout": "phone",
+    "trigger": "Explain the confidence scores.",
+    "result": "Matching upload-first message",
+    "status": "passed"
+  },
+  {
+    "layout": "phone",
+    "trigger": "Upload browse",
+    "result": "Single image chooser opens",
+    "status": "passed"
+  },
+  {
+    "layout": "phone",
+    "trigger": "Open menu / close / Escape",
+    "result": "Navigation appears, closes, and returns focus",
+    "status": "passed"
+  },
+  {
+    "layout": "phone",
+    "trigger": "Wheel to bottom",
+    "scroll": {
+      "top": 47,
+      "height": 776,
+      "client": 729
+    },
+    "status": "passed",
+    "result": "All homepage content visible, including medical disclaimer"
+  },
+  {
+    "layout": "phone",
+    "trigger": "New Analysis",
+    "result": "/",
+    "status": "passed",
+    "note": ""
+  },
+  {
+    "layout": "phone",
+    "trigger": "Previous Analyses",
+    "result": "/history",
+    "status": "passed",
+    "note": "Destination retained on preview; only / was imported"
+  },
+  {
+    "layout": "phone",
+    "trigger": "Model Performance",
+    "result": "/performance",
+    "status": "passed",
+    "note": "Destination retained on preview; only / was imported"
+  },
+  {
+    "layout": "phone",
+    "trigger": "About Project",
+    "result": "/about",
+    "status": "passed",
+    "note": "Destination retained on preview; only / was imported"
+  },
+  {
+    "layout": "phone",
+    "trigger": "Settings",
+    "result": "/settings",
+    "status": "passed",
+    "note": "Destination retained on preview; only / was imported"
+  },
+  {
+    "layout": "phone",
+    "trigger": "Badge dismissal",
+    "status": "passed",
+    "result": "Badge removed"
+  }
+]

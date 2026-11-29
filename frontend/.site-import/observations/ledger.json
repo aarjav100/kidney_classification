@@ -1,0 +1,533 @@
+[
+  {
+    "layout": "desktop",
+    "trigger": "Explain the prediction.",
+    "result": "Matching upload-first message",
+    "status": "passed",
+    "route": "/",
+    "viewport": {
+      "width": 1280,
+      "height": 1800
+    },
+    "source_artifacts": [
+      "source-desktop.png"
+    ],
+    "preview_artifacts": [
+      "verified-desktop-top.png"
+    ],
+    "scroll_container": "main",
+    "scroll_position": 0
+  },
+  {
+    "layout": "desktop",
+    "trigger": "Compare predictions from different models.",
+    "result": "Matching upload-first message",
+    "status": "passed",
+    "route": "/",
+    "viewport": {
+      "width": 1280,
+      "height": 1800
+    },
+    "source_artifacts": [
+      "source-desktop.png"
+    ],
+    "preview_artifacts": [
+      "verified-desktop-top.png"
+    ],
+    "scroll_container": "main",
+    "scroll_position": 0
+  },
+  {
+    "layout": "desktop",
+    "trigger": "What is the difference between cyst and tumor?",
+    "result": "Matching upload-first message",
+    "status": "passed",
+    "route": "/",
+    "viewport": {
+      "width": 1280,
+      "height": 1800
+    },
+    "source_artifacts": [
+      "source-desktop.png"
+    ],
+    "preview_artifacts": [
+      "verified-desktop-top.png"
+    ],
+    "scroll_container": "main",
+    "scroll_position": 0
+  },
+  {
+    "layout": "desktop",
+    "trigger": "Explain the confidence scores.",
+    "result": "Matching upload-first message",
+    "status": "passed",
+    "route": "/",
+    "viewport": {
+      "width": 1280,
+      "height": 1800
+    },
+    "source_artifacts": [
+      "source-desktop.png"
+    ],
+    "preview_artifacts": [
+      "verified-desktop-top.png"
+    ],
+    "scroll_container": "main",
+    "scroll_position": 0
+  },
+  {
+    "layout": "desktop",
+    "trigger": "Upload browse",
+    "result": "Single image chooser opens",
+    "status": "passed",
+    "route": "/",
+    "viewport": {
+      "width": 1280,
+      "height": 1800
+    },
+    "source_artifacts": [
+      "source-desktop.png"
+    ],
+    "preview_artifacts": [
+      "verified-desktop-top.png"
+    ],
+    "scroll_container": "main",
+    "scroll_position": 0
+  },
+  {
+    "layout": "desktop",
+    "trigger": "Wheel to bottom",
+    "scroll": {
+      "top": 0,
+      "height": 1768,
+      "client": 1768
+    },
+    "status": "passed",
+    "result": "All homepage content visible, including medical disclaimer",
+    "route": "/",
+    "viewport": {
+      "width": 1280,
+      "height": 1800
+    },
+    "source_artifacts": [
+      "source-desktop.png"
+    ],
+    "preview_artifacts": [
+      "verified-desktop-top.png"
+    ],
+    "scroll_container": "main",
+    "scroll_position": 0
+  },
+  {
+    "layout": "desktop",
+    "trigger": "New Analysis",
+    "result": "/",
+    "status": "passed",
+    "note": "",
+    "route": "/",
+    "viewport": {
+      "width": 1280,
+      "height": 1800
+    },
+    "source_artifacts": [
+      "source-desktop.png"
+    ],
+    "preview_artifacts": [
+      "verified-desktop-top.png"
+    ],
+    "scroll_container": "main",
+    "scroll_position": 0
+  },
+  {
+    "layout": "desktop",
+    "trigger": "Previous Analyses",
+    "result": "/history",
+    "status": "passed",
+    "note": "Destination retained on preview; only / was imported",
+    "route": "/",
+    "viewport": {
+      "width": 1280,
+      "height": 1800
+    },
+    "source_artifacts": [
+      "source-desktop.png"
+    ],
+    "preview_artifacts": [
+      "verified-desktop-top.png"
+    ],
+    "scroll_container": "main",
+    "scroll_position": 0
+  },
+  {
+    "layout": "desktop",
+    "trigger": "Model Performance",
+    "result": "/performance",
+    "status": "passed",
+    "note": "Destination retained on preview; only / was imported",
+    "route": "/",
+    "viewport": {
+      "width": 1280,
+      "height": 1800
+    },
+    "source_artifacts": [
+      "source-desktop.png"
+    ],
+    "preview_artifacts": [
+      "verified-desktop-top.png"
+    ],
+    "scroll_container": "main",
+    "scroll_position": 0
+  },
+  {
+    "layout": "desktop",
+    "trigger": "About Project",
+    "result": "/about",
+    "status": "passed",
+    "note": "Destination retained on preview; only / was imported",
+    "route": "/",
+    "viewport": {
+      "width": 1280,
+      "height": 1800
+    },
+    "source_artifacts": [
+      "source-desktop.png"
+    ],
+    "preview_artifacts": [
+      "verified-desktop-top.png"
+    ],
+    "scroll_container": "main",
+    "scroll_position": 0
+  },
+  {
+    "layout": "desktop",
+    "trigger": "Settings",
+    "result": "/settings",
+    "status": "passed",
+    "note": "Destination retained on preview; only / was imported",
+    "route": "/",
+    "viewport": {
+      "width": 1280,
+      "height": 1800
+    },
+    "source_artifacts": [
+      "source-desktop.png"
+    ],
+    "preview_artifacts": [
+      "verified-desktop-top.png"
+    ],
+    "scroll_container": "main",
+    "scroll_position": 0
+  },
+  {
+    "layout": "desktop",
+    "trigger": "Badge dismissal",
+    "status": "passed",
+    "result": "Badge removed",
+    "route": "/",
+    "viewport": {
+      "width": 1280,
+      "height": 1800
+    },
+    "source_artifacts": [
+      "source-desktop.png"
+    ],
+    "preview_artifacts": [
+      "verified-desktop-top.png"
+    ],
+    "scroll_container": "main",
+    "scroll_position": 0
+  },
+  {
+    "layout": "phone",
+    "trigger": "Explain the prediction.",
+    "result": "Matching upload-first message",
+    "status": "passed",
+    "route": "/",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "source_artifacts": [
+      "source-phone.png"
+    ],
+    "preview_artifacts": [
+      "verified-phone-top.png"
+    ],
+    "scroll_container": "main",
+    "scroll_position": 0
+  },
+  {
+    "layout": "phone",
+    "trigger": "Compare predictions from different models.",
+    "result": "Matching upload-first message",
+    "status": "passed",
+    "route": "/",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "source_artifacts": [
+      "source-phone.png"
+    ],
+    "preview_artifacts": [
+      "verified-phone-top.png"
+    ],
+    "scroll_container": "main",
+    "scroll_position": 0
+  },
+  {
+    "layout": "phone",
+    "trigger": "What is the difference between cyst and tumor?",
+    "result": "Matching upload-first message",
+    "status": "passed",
+    "route": "/",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "source_artifacts": [
+      "source-phone.png"
+    ],
+    "preview_artifacts": [
+      "verified-phone-top.png"
+    ],
+    "scroll_container": "main",
+    "scroll_position": 0
+  },
+  {
+    "layout": "phone",
+    "trigger": "Explain the confidence scores.",
+    "result": "Matching upload-first message",
+    "status": "passed",
+    "route": "/",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "source_artifacts": [
+      "source-phone.png"
+    ],
+    "preview_artifacts": [
+      "verified-phone-top.png"
+    ],
+    "scroll_container": "main",
+    "scroll_position": 0
+  },
+  {
+    "layout": "phone",
+    "trigger": "Upload browse",
+    "result": "Single image chooser opens",
+    "status": "passed",
+    "route": "/",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "source_artifacts": [
+      "source-phone.png"
+    ],
+    "preview_artifacts": [
+      "verified-phone-top.png"
+    ],
+    "scroll_container": "main",
+    "scroll_position": 0
+  },
+  {
+    "layout": "phone",
+    "trigger": "Open menu / close / Escape",
+    "result": "Navigation appears, closes, and returns focus",
+    "status": "passed",
+    "route": "/",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "source_artifacts": [
+      "source-phone.png"
+    ],
+    "preview_artifacts": [
+      "verified-phone-top.png"
+    ],
+    "scroll_container": "main",
+    "scroll_position": 0
+  },
+  {
+    "layout": "phone",
+    "trigger": "Wheel to bottom",
+    "scroll": {
+      "top": 47,
+      "height": 776,
+      "client": 729
+    },
+    "status": "passed",
+    "result": "All homepage content visible, including medical disclaimer",
+    "route": "/",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "source_artifacts": [
+      "source-phone.png"
+    ],
+    "preview_artifacts": [
+      "verified-phone-top.png"
+    ],
+    "scroll_container": "main",
+    "scroll_position": 47
+  },
+  {
+    "layout": "phone",
+    "trigger": "New Analysis",
+    "result": "/",
+    "status": "passed",
+    "note": "",
+    "route": "/",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "source_artifacts": [
+      "source-phone.png"
+    ],
+    "preview_artifacts": [
+      "verified-phone-top.png"
+    ],
+    "scroll_container": "main",
+    "scroll_position": 0
+  },
+  {
+    "layout": "phone",
+    "trigger": "Previous Analyses",
+    "result": "/history",
+    "status": "passed",
+    "note": "Destination retained on preview; only / was imported",
+    "route": "/",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "source_artifacts": [
+      "source-phone.png"
+    ],
+    "preview_artifacts": [
+      "verified-phone-top.png"
+    ],
+    "scroll_container": "main",
+    "scroll_position": 0
+  },
+  {
+    "layout": "phone",
+    "trigger": "Model Performance",
+    "result": "/performance",
+    "status": "passed",
+    "note": "Destination retained on preview; only / was imported",
+    "route": "/",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "source_artifacts": [
+      "source-phone.png"
+    ],
+    "preview_artifacts": [
+      "verified-phone-top.png"
+    ],
+    "scroll_container": "main",
+    "scroll_position": 0
+  },
+  {
+    "layout": "phone",
+    "trigger": "About Project",
+    "result": "/about",
+    "status": "passed",
+    "note": "Destination retained on preview; only / was imported",
+    "route": "/",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "source_artifacts": [
+      "source-phone.png"
+    ],
+    "preview_artifacts": [
+      "verified-phone-top.png"
+    ],
+    "scroll_container": "main",
+    "scroll_position": 0
+  },
+  {
+    "layout": "phone",
+    "trigger": "Settings",
+    "result": "/settings",
+    "status": "passed",
+    "note": "Destination retained on preview; only / was imported",
+    "route": "/",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "source_artifacts": [
+      "source-phone.png"
+    ],
+    "preview_artifacts": [
+      "verified-phone-top.png"
+    ],
+    "scroll_container": "main",
+    "scroll_position": 0
+  },
+  {
+    "layout": "phone",
+    "trigger": "Badge dismissal",
+    "status": "passed",
+    "result": "Badge removed",
+    "route": "/",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "source_artifacts": [
+      "source-phone.png"
+    ],
+    "preview_artifacts": [
+      "verified-phone-top.png"
+    ],
+    "scroll_container": "main",
+    "scroll_position": 0
+  },
+  {
+    "route": "/",
+    "layouts": [
+      "desktop",
+      "phone"
+    ],
+    "control": "Image selection, subsequent analysis and drag/drop",
+    "status": "blocked",
+    "reason": "Source review stops before submissions; capture does not include original AI service or post-upload analysis. Browse chooser restored; analysis not connected."
+  },
+  {
+    "route": "/",
+    "layouts": [
+      "desktop",
+      "phone"
+    ],
+    "control": "Analyze my kidney CT scan. suggestion",
+    "status": "blocked",
+    "reason": "Source click produced neither chooser nor visible response during the bounded check; no behavior invented."
+  },
+  {
+    "route": "/",
+    "layouts": [
+      "desktop",
+      "phone"
+    ],
+    "media": "Kidney and upload SVG icons",
+    "status": "passed",
+    "reason": "Captured vectors match source; no video or canvas on homepage."
+  },
+  {
+    "route": "/",
+    "control": "Phone menu motion",
+    "status": "partial",
+    "reason": "Source opening animation observed; captured animate-fade-up retained. Exact settled timing and reduced-motion source behavior unverified."
+  }
+]
