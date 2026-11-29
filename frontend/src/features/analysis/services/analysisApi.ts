@@ -138,14 +138,18 @@ export async function predict(
     if (timeout.aborted) throw new Error("The analysis service took too long. Please try again.");
     throw new Error("Cannot reach the analysis service. Check your connection and try again.");
   }
-  if (!response.ok)
-    throw new Error(
-      response.status === 400
-        ? "The service could not read this image. Choose a valid CT image."
-        : response.status === 413
-          ? "This file is too large for the service. Choose an image no larger than 10 MB."
-          : "The analysis service is unavailable. Please try again.",
-    );
+    if (!response.ok) {
+      const errorBody = await response.json().catch(() => null);
+      const serverMsg = errorBody?.error?.message || errorBody?.detail;
+      throw new Error(
+        serverMsg ||
+        (response.status === 400
+          ? "The service could not read this image. Choose a valid CT image."
+          : response.status === 413
+            ? "This file is too large for the service. Choose an image no larger than 10 MB."
+            : "The analysis service is unavailable. Please try again."),
+      );
+    }
   try {
     return parsePrediction(await response.json());
   } catch (error) {
@@ -220,11 +224,11 @@ export async function analyzeWithLLM(
     const errorBody = await response.json().catch(() => null);
     throw new Error(
       errorBody?.error?.message ||
-        (response.status === 413
-          ? "This file is too large for the service. Choose an image under 10 MB."
-          : response.status === 400
-            ? "The service could not read this image. Choose a valid CT image."
-            : "The CT analysis service is unavailable. Please try again.")
+      (response.status === 413
+        ? "This file is too large for the service. Choose an image under 10 MB."
+        : response.status === 400
+          ? "The service could not read this image. Choose a valid CT image."
+          : "The CT analysis service is unavailable. Please try again.")
     );
   }
 
