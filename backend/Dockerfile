@@ -28,7 +28,8 @@ RUN pip install --no-cache-dir --upgrade pip && \
 
 # Copy source code and application assets
 COPY app/ ./app/
-COPY server.py evaluate.py generate_api_key.py model_metrics.json* merged_classifier_segmenter.keras* ./
+COPY models/ ./models/
+COPY renal_classifier.py server.py evaluate.py generate_api_key.py model_metrics.json* ./
 
 # Change ownership to non-root user
 RUN chown -R appuser:appuser /app

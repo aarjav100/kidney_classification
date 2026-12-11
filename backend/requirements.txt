@@ -10,5 +10,6 @@ tenacity>=8.3.0
 slowapi>=0.1.9
 python-dotenv>=1.0.0
 numpy>=1.26.0
+scipy>=1.11.0
 keras==3.13.2
 tensorflow>=2.16.0

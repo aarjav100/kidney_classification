@@ -21,7 +21,7 @@ export interface ClassReportRow {
 }
 
 export interface CohortDefinition {
-  id: "test-official" | "test-clean" | "val" | "train";
+  id: "test-clean" | "val" | "train";
   label: string;
   tag: string;
   badge: string;
@@ -36,70 +36,7 @@ export interface CohortDefinition {
   missCount: number;
 }
 
-// 1. Official Test Set (83.8% from user's upload)
-const COHORT_TEST_OFFICIAL: CohortDefinition = {
-  id: "test-official",
-  label: "Test (Official)",
-  tag: "1,749",
-  badge: "83.8% Acc",
-  totalSamples: 1749,
-  accuracy: "83.8%",
-  macroF1: "84.0%",
-  weightedF1: "83.8%",
-  missCount: 283,
-  matrix: [
-    {
-      actual: "Cyst",
-      support: 316,
-      predictions: [
-        { pred: "Cyst", count: 303, pct: "96%" },
-        { pred: "Normal", count: 0, pct: "0%" },
-        { pred: "Stone", count: 13, pct: "4%" },
-        { pred: "Tumor", count: 0, pct: "0%" },
-      ],
-    },
-    {
-      actual: "Normal",
-      support: 586,
-      predictions: [
-        { pred: "Cyst", count: 1, pct: "0%" },
-        { pred: "Normal", count: 494, pct: "84%" },
-        { pred: "Stone", count: 90, pct: "15%" },
-        { pred: "Tumor", count: 1, pct: "0%" },
-      ],
-    },
-    {
-      actual: "Stone",
-      support: 400,
-      predictions: [
-        { pred: "Cyst", count: 36, pct: "9%" },
-        { pred: "Normal", count: 13, pct: "3%" },
-        { pred: "Stone", count: 351, pct: "88%" },
-        { pred: "Tumor", count: 0, pct: "0%" },
-      ],
-    },
-    {
-      actual: "Tumor",
-      support: 447,
-      predictions: [
-        { pred: "Cyst", count: 31, pct: "7%" },
-        { pred: "Normal", count: 79, pct: "18%" },
-        { pred: "Stone", count: 19, pct: "4%" },
-        { pred: "Tumor", count: 318, pct: "71%" },
-      ],
-    },
-  ],
-  report: [
-    { className: "Cyst", precision: "81.7%", recall: "95.9%", f1: "88.2%", support: 316, color: "text-teal-700", dotColor: "bg-teal-500" },
-    { className: "Normal", precision: "84.3%", recall: "84.3%", f1: "84.3%", support: 586, color: "text-emerald-300", dotColor: "bg-emerald-400" },
-    { className: "Stone", precision: "74.2%", recall: "87.7%", f1: "80.4%", support: 400, color: "text-amber-300", dotColor: "bg-amber-400" },
-    { className: "Tumor", precision: "99.7%", recall: "71.1%", f1: "83.0%", support: 447, color: "text-rose-300", dotColor: "bg-rose-500" },
-  ],
-  macroAvg: { precision: "85.0%", recall: "84.8%", f1: "84.0%", support: 1749 },
-  weightedAvg: { precision: "85.4%", recall: "83.8%", f1: "83.8%", support: 1749 },
-};
-
-// 2. Clean Test Set (96.6% no-duplicates cohort)
+// 1. Clean Test Set (96.6% no-duplicates cohort)
 const COHORT_TEST_CLEAN: CohortDefinition = {
   id: "test-clean",
   label: "Test (No Duplicates)",
@@ -289,18 +226,17 @@ const COHORT_TRAIN: CohortDefinition = {
 };
 
 const COHORTS: Record<string, CohortDefinition> = {
-  "test-official": COHORT_TEST_OFFICIAL,
   "test-clean": COHORT_TEST_CLEAN,
   val: COHORT_VAL,
   train: COHORT_TRAIN,
 };
 
 export const CohortValidationSuite = memo(function CohortValidationSuite() {
-  const [activeCohortId, setActiveCohortId] = useState<string>("test-official");
+  const [activeCohortId, setActiveCohortId] = useState<string>("test-clean");
   const [selectedCell, setSelectedCell] = useState<{ actual: string; pred: string; count: number; pct: string } | null>(null);
   const [highlightMisses, setHighlightMisses] = useState(false);
 
-  const cohort = COHORTS[activeCohortId] || COHORT_TEST_OFFICIAL;
+  const cohort = COHORTS[activeCohortId] || COHORT_TEST_CLEAN;
   const maxTileVal = Math.max(...cohort.matrix.flatMap((r) => r.predictions.map((p) => p.count)), 1);
 
   return (
@@ -326,24 +262,11 @@ export const CohortValidationSuite = memo(function CohortValidationSuite() {
         <div className="flex items-center flex-wrap gap-2">
           <div className="inline-flex p-1 rounded-xl bg-slate-100 border border-slate-200 gap-1 shadow-2xs">
             <button
-              onClick={() => { setActiveCohortId("test-official"); setSelectedCell(null); setHighlightMisses(false); }}
-              className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 ${
-                activeCohortId === "test-official"
-                  ? "bg-teal-600 text-white font-bold shadow-sm"
-                  : "bg-transparent text-slate-600 hover:text-slate-900 hover:bg-white"
-              }`}
-              type="button"
-            >
-              <span>Test (Official)</span>
-              <span className={`font-mono text-[10px] px-1 rounded ${activeCohortId === "test-official" ? "bg-teal-700 text-white font-bold" : "bg-teal-100 text-teal-800"}`}>83.8%</span>
-            </button>
-            <button
               onClick={() => { setActiveCohortId("test-clean"); setSelectedCell(null); setHighlightMisses(false); }}
-              className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 ${
-                activeCohortId === "test-clean"
+              className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 ${activeCohortId === "test-clean"
                   ? "bg-teal-600 text-white font-bold shadow-sm"
                   : "bg-transparent text-slate-600 hover:text-slate-900 hover:bg-white"
-              }`}
+                }`}
               type="button"
             >
               <span>Test (Clean Cohort)</span>
@@ -351,11 +274,10 @@ export const CohortValidationSuite = memo(function CohortValidationSuite() {
             </button>
             <button
               onClick={() => { setActiveCohortId("val"); setSelectedCell(null); setHighlightMisses(false); }}
-              className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 ${
-                activeCohortId === "val"
+              className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 ${activeCohortId === "val"
                   ? "bg-teal-600 text-white font-bold shadow-sm"
                   : "bg-transparent text-slate-600 hover:text-slate-900 hover:bg-white"
-              }`}
+                }`}
               type="button"
             >
               <span>Validation</span>
@@ -363,11 +285,10 @@ export const CohortValidationSuite = memo(function CohortValidationSuite() {
             </button>
             <button
               onClick={() => { setActiveCohortId("train"); setSelectedCell(null); setHighlightMisses(false); }}
-              className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 ${
-                activeCohortId === "train"
+              className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5 ${activeCohortId === "train"
                   ? "bg-teal-600 text-white font-bold shadow-sm"
                   : "bg-transparent text-slate-600 hover:text-slate-900 hover:bg-white"
-              }`}
+                }`}
               type="button"
             >
               <span>Train Baseline</span>
@@ -588,9 +509,8 @@ export const CohortValidationSuite = memo(function CohortValidationSuite() {
                         <button
                           key={p.pred}
                           onClick={() => setSelectedCell({ actual: row.actual, pred: p.pred, count: p.count, pct: p.pct })}
-                          className={`relative p-3 rounded-lg border text-center flex flex-col items-center justify-center transition-all ${cellBg} ${
-                            isSelected ? "ring-2 ring-teal-600 scale-[1.03]" : ""
-                          }`}
+                          className={`relative p-3 rounded-lg border text-center flex flex-col items-center justify-center transition-all ${cellBg} ${isSelected ? "ring-2 ring-teal-600 scale-[1.03]" : ""
+                            }`}
                           type="button"
                         >
                           <span className={`text-xl sm:text-2xl leading-tight font-mono ${numColor}`}>
@@ -626,9 +546,8 @@ export const CohortValidationSuite = memo(function CohortValidationSuite() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
             <div
               onClick={() => setActiveCohortId("train")}
-              className={`p-3.5 rounded-xl bg-white border cursor-pointer transition-all shadow-sm ${
-                activeCohortId === "train" ? "border-teal-600 ring-2 ring-teal-100" : "border-slate-200 hover:border-slate-300"
-              }`}
+              className={`p-3.5 rounded-xl bg-white border cursor-pointer transition-all shadow-sm ${activeCohortId === "train" ? "border-teal-600 ring-2 ring-teal-100" : "border-slate-200 hover:border-slate-300"
+                }`}
             >
               <div className="flex items-center justify-between text-xs text-slate-500 uppercase tracking-wider font-semibold">
                 <span>Train Baseline</span>
@@ -640,9 +559,8 @@ export const CohortValidationSuite = memo(function CohortValidationSuite() {
 
             <div
               onClick={() => setActiveCohortId("val")}
-              className={`p-3.5 rounded-xl bg-white border cursor-pointer transition-all shadow-sm ${
-                activeCohortId === "val" ? "border-teal-600 ring-2 ring-teal-100" : "border-slate-200 hover:border-slate-300"
-              }`}
+              className={`p-3.5 rounded-xl bg-white border cursor-pointer transition-all shadow-sm ${activeCohortId === "val" ? "border-teal-600 ring-2 ring-teal-100" : "border-slate-200 hover:border-slate-300"
+                }`}
             >
               <div className="flex items-center justify-between text-xs text-slate-500 uppercase tracking-wider font-semibold">
                 <span>Val (Grouped)</span>
@@ -654,9 +572,8 @@ export const CohortValidationSuite = memo(function CohortValidationSuite() {
 
             <div
               onClick={() => setActiveCohortId("test-official")}
-              className={`p-3.5 rounded-xl bg-white border cursor-pointer transition-all shadow-sm ${
-                activeCohortId === "test-official" ? "border-teal-600 ring-2 ring-teal-100" : "border-slate-200 hover:border-slate-300"
-              }`}
+              className={`p-3.5 rounded-xl bg-white border cursor-pointer transition-all shadow-sm ${activeCohortId === "test-official" ? "border-teal-600 ring-2 ring-teal-100" : "border-slate-200 hover:border-slate-300"
+                }`}
             >
               <div className="flex items-center justify-between text-xs text-slate-500 uppercase tracking-wider font-semibold">
                 <span>Test (Official)</span>
