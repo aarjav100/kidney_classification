@@ -122,7 +122,7 @@ export async function predict(
   const body = new FormData();
   body.append("file", file);
   let response: Response;
-  const timeout = AbortSignal.timeout(30000);
+  const timeout = AbortSignal.timeout(120000);
   const requestSignal = typeof AbortSignal.any === "function" ? AbortSignal.any([effectiveSignal, timeout]) : effectiveSignal;
   const headers: Record<string, string> = {};
   if (config.apiKey) headers["x-api-key"] = config.apiKey;
