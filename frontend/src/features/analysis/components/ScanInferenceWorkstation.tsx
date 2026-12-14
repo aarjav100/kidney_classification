@@ -185,7 +185,7 @@ export const ScanInferenceWorkstation = memo(function ScanInferenceWorkstation({
               try {
                 const res: PredictionResponse = await predict(fileObj);
 
-                if (res.rejected || res.label === "Not a kidney CT scan" || res.confidence < 0.55) {
+                if (res.rejected || res.label === "Not a kidney CT scan") {
                   toast.error(res.rejection_reason || "Please add correct CT scan image.");
                   detectedClass = "Not a kidney CT scan";
                   conf = Math.round(res.confidence * 1000) / 10;

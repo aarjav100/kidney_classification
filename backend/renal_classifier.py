@@ -287,10 +287,10 @@ def predict(image_input: Union[str, Path, bytes, io.BytesIO, Image.Image]) -> Di
     max_entropy = float(np.log(len(classes)))
     entropy_ratio = entropy / max_entropy if max_entropy > 0 else 0.0
 
-    ood_conf_threshold = float(config.get("ood_conf_threshold", 0.55))
-    ood_entropy_ratio = float(config.get("ood_entropy_ratio", 0.85))
+    ood_conf_threshold = float(config.get("ood_conf_threshold", 0.30))
+    ood_entropy_ratio = float(config.get("ood_entropy_ratio", 0.96))
 
-    rejected = bool(top_prob < ood_conf_threshold or (top_prob < 0.65 and entropy_ratio > ood_entropy_ratio))
+    rejected = bool(top_prob < ood_conf_threshold and entropy_ratio > ood_entropy_ratio)
 
     if rejected:
         label = "Not a kidney CT scan"
