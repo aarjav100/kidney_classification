@@ -38,7 +38,7 @@ function isColorNonCtImage(img: HTMLImageElement | null): boolean {
       const b = data[i + 2] ?? 0;
       totalSpread += Math.max(r, g, b) - Math.min(r, g, b);
     }
-    return totalSpread / pixels > 18;
+    return totalSpread / pixels > 35;
   } catch {
     return false;
   }

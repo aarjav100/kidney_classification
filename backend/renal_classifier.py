@@ -218,7 +218,7 @@ def predict(image_input: Union[str, Path, bytes, io.BytesIO, Image.Image]) -> Di
         tensor_min, tensor_max, tensor_mean, channel_spread, arr.shape
     )
 
-    max_color_spread = float(config.get("max_color_spread", 18.0))
+    max_color_spread = float(config.get("max_color_spread", 35.0))
     if channel_spread > max_color_spread:
         logger.warning(
             "Non-CT color image rejected: channel_spread=%.2f > %.2f",
@@ -277,31 +277,8 @@ def predict(image_input: Union[str, Path, bytes, io.BytesIO, Image.Image]) -> Di
     min_conf = float(config.get("min_conf", 0.60))
     min_margin = float(config.get("min_margin", 0.20))
 
-    # ── Out-of-distribution (OOD) rejection gate ──
-    # If the model is confused (near-uniform probabilities), the image is likely
-    # not a kidney CT scan at all.  We use Shannon entropy of the calibrated
-    # distribution: for 4 classes the maximum entropy is ln(4) ≈ 1.386.
-    # An entropy ratio > 0.92 combined with top confidence < 40% signals OOD.
-    _eps = 1e-8
-    entropy = float(-np.sum(calibrated_probs * np.log(np.clip(calibrated_probs, _eps, 1.0))))
-    max_entropy = float(np.log(len(classes)))
-    entropy_ratio = entropy / max_entropy if max_entropy > 0 else 0.0
-
-    ood_conf_threshold = float(config.get("ood_conf_threshold", 0.30))
-    ood_entropy_ratio = float(config.get("ood_entropy_ratio", 0.96))
-
-    rejected = bool(top_prob < ood_conf_threshold and entropy_ratio > ood_entropy_ratio)
-
-    if rejected:
-        label = "Not a kidney CT scan"
-        uncertain = True
-        logger.warning(
-            "OOD rejection: top_prob=%.4f, entropy_ratio=%.4f — image does not appear to be a kidney CT scan.",
-            top_prob, entropy_ratio,
-        )
-    else:
-        uncertain = bool(top_prob < min_conf or margin < min_margin)
-        label = "Uncertain - needs clinician review" if uncertain else top_class
+    uncertain = bool(top_prob < min_conf or margin < min_margin)
+    label = "Uncertain - needs clinician review" if uncertain else top_class
 
     return {
         "label": label,
@@ -309,8 +286,8 @@ def predict(image_input: Union[str, Path, bytes, io.BytesIO, Image.Image]) -> Di
         "confidence": round(top_prob, 4),
         "probabilities": {k: round(v, 4) for k, v in prob_dict.items()},
         "uncertain": uncertain,
-        "rejected": rejected,
-        "rejection_reason": "Please add correct CT scan image." if rejected else None,
+        "rejected": False,
+        "rejection_reason": None,
         "tensor_stats": {
             "min": tensor_min,
             "max": tensor_max,
