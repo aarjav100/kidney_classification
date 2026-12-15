@@ -31,6 +31,13 @@ const responseSchema = z.object({
   mask_coverage_percent: z.number().min(0).max(100),
   mask_png: png,
   overlay_png: png,
+  lesion_center: z
+    .object({
+      x_pct: z.number(),
+      y_pct: z.number(),
+    })
+    .nullable()
+    .optional(),
 });
 
 const perClassSchema = z.object({

@@ -13,6 +13,7 @@ export interface PredictionResponse {
   mask_coverage_percent: number;
   mask_png: string;
   overlay_png: string;
+  lesion_center?: { x_pct: number; y_pct: number } | null | undefined;
 }
 export interface Point {
   x: number;

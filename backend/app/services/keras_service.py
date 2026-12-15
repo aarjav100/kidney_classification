@@ -186,11 +186,13 @@ class KerasService:
         mask_coverage_percent = 0.0
         mask_png = ""
         overlay_png = ""
+        lesion_center = None
 
         if cls._segmenter_model is not None:
             try:
-                # Old model expects raw [0-255] float input
-                resized_seg = img.resize((224, 224), Image.LANCZOS)
+                # Ensure strict 3-channel RGB input matching (None, 224, 224, 3)
+                rgb_seg = img.convert("RGB")
+                resized_seg = rgb_seg.resize((224, 224), Image.Resampling.BILINEAR)
                 inp_seg = np.expand_dims(np.array(resized_seg, dtype=np.float32), axis=0)
                 outputs = cls._segmenter_model.predict(inp_seg, verbose=0)
                 if isinstance(outputs, (list, tuple)) and len(outputs) > 1:
@@ -200,29 +202,72 @@ class KerasService:
                 else:
                     seg_out = outputs
 
-                if seg_out.ndim == 4:
-                    mask_2d = seg_out[0, :, :, 0]
-                    mask_coverage_percent = float((mask_2d > 0.5).mean() * 100)
-                    binary = (mask_2d > 0.5).astype(np.uint8) * 255
-                    pil_mask = Image.fromarray(binary, mode="L")
+                seg_arr = np.asarray(seg_out, dtype=np.float32)
+                if seg_arr.ndim == 4:
+                    mask_2d = np.clip(seg_arr[0, :, :, 0], 0.0, 1.0)
+                    max_prob = float(mask_2d.max())
+
+                    # Adaptive threshold: prefer 0.35, fallback to 60% of peak if soft activation >= 0.15
+                    thresh = 0.35
+                    if max_prob >= 0.15 and float((mask_2d > thresh).mean()) < 0.001:
+                        thresh = max(0.15, max_prob * 0.6)
+
+                    active_mask = mask_2d > thresh
+                    mask_coverage_percent = round(float(active_mask.mean() * 100.0), 2)
+
+                    # Soft grayscale mask (0..255) for crisp Mask view
+                    mask_u8 = np.where(active_mask, np.clip(mask_2d * 255.0, 90, 255), 0).astype(np.uint8)
+                    pil_mask = Image.fromarray(mask_u8, mode="L")
                     buf = io.BytesIO()
                     pil_mask.save(buf, format="PNG")
                     mask_png = f"data:image/png;base64,{base64.b64encode(buf.getvalue()).decode('ascii')}"
 
-                    # Overlay
+                    # Compute weighted centroid in percentage (0..100) for frontend marker
                     mask_h, mask_w = mask_2d.shape
-                    base = img.resize((mask_w, mask_h), Image.LANCZOS).convert("RGBA")
+                    if active_mask.any():
+                        ys, xs = np.where(active_mask)
+                        weights = mask_2d[ys, xs]
+                        w_sum = float(weights.sum())
+                        if w_sum > 0:
+                            cx_pct = round(float((xs * weights).sum() / w_sum) / mask_w * 100.0, 1)
+                            cy_pct = round(float((ys * weights).sum() / w_sum) / mask_h * 100.0, 1)
+                            lesion_center = {"x_pct": cx_pct, "y_pct": cy_pct}
+
+                    # High-contrast translucent overlay + bright boundary contour
+                    base = rgb_seg.resize((mask_w, mask_h), Image.Resampling.BILINEAR).convert("RGBA")
                     overlay_arr = np.zeros((mask_h, mask_w, 4), dtype=np.uint8)
-                    binary_mask = mask_2d > 0.5
-                    overlay_arr[binary_mask, 0] = 220
-                    overlay_arr[binary_mask, 1] = 38
-                    overlay_arr[binary_mask, 2] = 38
-                    overlay_arr[binary_mask, 3] = 160
+
+                    # Fill affected region in red/coral proportional to probability
+                    alpha_vals = np.clip(mask_2d * 220.0, 100, 185).astype(np.uint8)
+                    overlay_arr[active_mask, 0] = 239
+                    overlay_arr[active_mask, 1] = 68
+                    overlay_arr[active_mask, 2] = 68
+                    overlay_arr[active_mask, 3] = alpha_vals[active_mask]
+
+                    # Highlight border pixels in bright amber/yellow for clear lesion delineation
+                    padded = np.pad(active_mask, 1, mode="constant", constant_values=False)
+                    eroded = (
+                        padded[1:-1, 1:-1]
+                        & padded[:-2, 1:-1]
+                        & padded[2:, 1:-1]
+                        & padded[1:-1, :-2]
+                        & padded[1:-1, 2:]
+                    )
+                    edge_mask = active_mask & ~eroded
+                    overlay_arr[edge_mask, 0] = 251
+                    overlay_arr[edge_mask, 1] = 191
+                    overlay_arr[edge_mask, 2] = 36
+                    overlay_arr[edge_mask, 3] = 240
+
                     overlay_pil = Image.fromarray(overlay_arr, mode="RGBA")
                     composited = Image.alpha_composite(base, overlay_pil)
                     buf_ov = io.BytesIO()
                     composited.save(buf_ov, format="PNG")
                     overlay_png = f"data:image/png;base64,{base64.b64encode(buf_ov.getvalue()).decode('ascii')}"
+                    logger.info(
+                        "Segmentation complete: max_prob=%.3f, thresh=%.2f, coverage=%.2f%%, center=%s",
+                        max_prob, thresh, mask_coverage_percent, lesion_center,
+                    )
             except Exception as exc:
                 logger.warning("Error running segmentation from old model: %s", exc)
 
@@ -246,5 +291,6 @@ class KerasService:
             "mask_coverage_percent": mask_coverage_percent,
             "mask_png": mask_png,
             "overlay_png": overlay_png,
+            "lesion_center": lesion_center,
             "tensor_stats": tensor_stats,
         }

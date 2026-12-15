@@ -61,6 +61,10 @@ export const ScanInferenceWorkstation = memo(function ScanInferenceWorkstation({
   const [topConfidence, setTopConfidence] = useState(99.4);
 
   const [heatmapOn, setHeatmapOn] = useState(false);
+  const [viewLayer, setViewLayer] = useState<"overlay" | "mask">("overlay");
+  const [overlayPng, setOverlayPng] = useState<string | null>(null);
+  const [maskPng, setMaskPng] = useState<string | null>(null);
+  const [maskCoverage, setMaskCoverage] = useState<number>(0);
   const [markerOn, setMarkerOn] = useState(true);
   const [markerPos, setMarkerPos] = useState({ left: 62.4, top: 56.7, label: "Stone suspected · left kidney" });
   const [inverted, setInverted] = useState(false);
@@ -153,6 +157,10 @@ export const ScanInferenceWorkstation = memo(function ScanInferenceWorkstation({
     setResultReady(false);
     setApiError(null);
     setHeatmapOn(false);
+    setViewLayer("overlay");
+    setOverlayPng(null);
+    setMaskPng(null);
+    setMaskCoverage(0);
     setStepIndex(0);
     setProgressWidth(25);
 
@@ -174,6 +182,10 @@ export const ScanInferenceWorkstation = memo(function ScanInferenceWorkstation({
           let pVals = { Normal: 4.8, Cyst: 3.2, Stone: 88.4, Tumor: 3.6 };
           let conf = 88.4;
           let errorMessage: string | null = null;
+          let segOverlay: string | null = null;
+          let segMask: string | null = null;
+          let segCoverage = 0;
+          let segCenter: { x_pct: number; y_pct: number } | null = null;
 
           if (fileObj instanceof File) {
             if (isColorNonCtImage(imgRef.current)) {
@@ -204,6 +216,10 @@ export const ScanInferenceWorkstation = memo(function ScanInferenceWorkstation({
                     Stone: Math.round(res.probabilities.Stone * 1000) / 10,
                     Tumor: Math.round(res.probabilities.Tumor * 1000) / 10,
                   };
+                  segOverlay = res.overlay_png || null;
+                  segMask = res.mask_png || null;
+                  segCoverage = Math.round((res.mask_coverage_percent ?? 0) * 100) / 100;
+                  segCenter = res.lesion_center ?? null;
                   toast.success(`Analysis complete: ${detectedClass} (${conf}%)`);
                 }
               } catch (err) {
@@ -238,6 +254,12 @@ export const ScanInferenceWorkstation = memo(function ScanInferenceWorkstation({
             setVerdict(detectedClass);
             setTopConfidence(conf);
             setProbs(pVals);
+            setOverlayPng(segOverlay);
+            setMaskPng(segMask);
+            setMaskCoverage(segCoverage);
+            if (segOverlay && segCoverage > 0 && detectedClass !== "Normal") {
+              setHeatmapOn(true);
+            }
             setDetailText(errorMessage || CLINICAL_DESCRIPTIONS[detectedClass] || CLINICAL_DESCRIPTIONS.Normal);
             setBusy(false);
             setResultReady(true);
@@ -245,6 +267,12 @@ export const ScanInferenceWorkstation = memo(function ScanInferenceWorkstation({
 
             if (detectedClass === "Not a kidney CT scan") {
               setMarkerPos({ left: 50.0, top: 50.0, label: "Not a kidney CT scan" });
+            } else if (segCenter) {
+              setMarkerPos({
+                left: segCenter.x_pct,
+                top: segCenter.y_pct,
+                label: `${detectedClass} region (${segCoverage}% area)`,
+              });
             } else if (detectedClass === "Stone") {
               setMarkerPos({ left: 62.4, top: 56.7, label: "Stone suspected · left kidney" });
             } else if (detectedClass === "Tumor") {
@@ -469,20 +497,45 @@ export const ScanInferenceWorkstation = memo(function ScanInferenceWorkstation({
               </button>
             </div>
 
-            <button
-              id="heatBtn"
-              disabled={!resultReady || isRejected || isError}
-              onClick={() => setHeatmapOn(!heatmapOn)}
-              aria-label="Show where the model looked"
-              className={`px-3 py-1 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors disabled:opacity-40 disabled:cursor-not-allowed ${heatmapOn
-                  ? "bg-teal-600 text-white"
-                  : "bg-white text-teal-800 hover:bg-teal-50 border border-teal-200"
-                }`}
-              type="button"
-            >
-              <span className="material-symbols-outlined text-[15px]">layers</span>
-              <span>{heatmapOn ? "Hide explanation map" : "Show where the model looked"}</span>
-            </button>
+            <div className="flex items-center gap-1.5 flex-wrap">
+              {heatmapOn && (overlayPng || maskPng) && (
+                <div className="inline-flex rounded-lg border border-slate-200 bg-white p-0.5 text-[11px] font-semibold">
+                  <button
+                    type="button"
+                    onClick={() => setViewLayer("overlay")}
+                    className={`px-2 py-0.5 rounded-md transition-colors ${
+                      viewLayer === "overlay" ? "bg-teal-600 text-white" : "text-slate-600 hover:text-slate-900"
+                    }`}
+                  >
+                    Overlay
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setViewLayer("mask")}
+                    className={`px-2 py-0.5 rounded-md transition-colors ${
+                      viewLayer === "mask" ? "bg-teal-600 text-white" : "text-slate-600 hover:text-slate-900"
+                    }`}
+                  >
+                    Mask
+                  </button>
+                </div>
+              )}
+
+              <button
+                id="heatBtn"
+                disabled={!resultReady || isRejected || isError}
+                onClick={() => setHeatmapOn(!heatmapOn)}
+                aria-label="Show where the model looked"
+                className={`px-3 py-1 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors disabled:opacity-40 disabled:cursor-not-allowed ${heatmapOn
+                    ? "bg-teal-600 text-white"
+                    : "bg-white text-teal-800 hover:bg-teal-50 border border-teal-200"
+                  }`}
+                type="button"
+              >
+                <span className="material-symbols-outlined text-[15px]">layers</span>
+                <span>{heatmapOn ? "Hide explanation map" : "Show where the model looked"}</span>
+              </button>
+            </div>
           </div>
 
           <div
@@ -491,18 +544,26 @@ export const ScanInferenceWorkstation = memo(function ScanInferenceWorkstation({
           >
             <canvas ref={canvasRef} width={420} height={420} className="w-full h-full object-contain" />
 
-              { heatmapOn && resultReady && verdict !== "Normal" && !isRejected && !isError && (
-                <div
-                  className="absolute inset-0 pointer-events-none"
-                  style={{
-                    background: `radial-gradient(circle 72px at ${markerPos.left}% ${markerPos.top}%, ${verdict === "Tumor"
-                        ? "rgba(244, 63, 94, 0.48)"
-                        : verdict === "Stone"
-                          ? "rgba(245, 158, 11, 0.48)"
-                          : "rgba(20, 184, 166, 0.48)"
-                      }, transparent 80%)`,
-                  }}
-                />
+              {heatmapOn && resultReady && !isRejected && !isError && (
+                (viewLayer === "mask" ? maskPng : overlayPng) && maskCoverage > 0 ? (
+                  <img
+                    src={(viewLayer === "mask" ? maskPng : overlayPng) || ""}
+                    alt={viewLayer === "mask" ? "Segmentation mask" : "Affected region overlay"}
+                    className="absolute inset-0 w-full h-full object-contain pointer-events-none"
+                  />
+                ) : verdict !== "Normal" ? (
+                  <div
+                    className="absolute inset-0 pointer-events-none"
+                    style={{
+                      background: `radial-gradient(circle 72px at ${markerPos.left}% ${markerPos.top}%, ${verdict === "Tumor"
+                          ? "rgba(244, 63, 94, 0.48)"
+                          : verdict === "Stone"
+                            ? "rgba(245, 158, 11, 0.48)"
+                            : "rgba(20, 184, 166, 0.48)"
+                        }, transparent 80%)`,
+                    }}
+                  />
+                ) : null
               )}
 
             {busy && (
@@ -675,6 +736,16 @@ export const ScanInferenceWorkstation = memo(function ScanInferenceWorkstation({
             </div>
 
             <p className="text-xs text-slate-600 leading-relaxed">{detailText}</p>
+
+            {maskCoverage > 0 && (
+              <div className="flex items-center justify-between px-3.5 py-2 rounded-lg bg-rose-50 border border-rose-200 text-xs">
+                <span className="font-semibold text-rose-800 flex items-center gap-1.5">
+                  <span className="w-2 h-2 rounded-full bg-rose-500" />
+                  Segmented Affected Region
+                </span>
+                <span className="font-mono font-bold text-rose-700">{maskCoverage}% slice area</span>
+              </div>
+            )}
 
             <div className="flex flex-col gap-3">
               <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">
